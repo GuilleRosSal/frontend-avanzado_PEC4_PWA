@@ -1,0 +1,10 @@
+<mat-card class="meal-card" appearance="outlined" [@growIn]>
+  <img mat-card-image [src]="meal.strMealThumb" alt="Photo of the meal" />
+  <mat-card-content class="meal-card__content">
+    <mat-card-title class="meal-card__title">{{ meal.strMeal }}</mat-card-title>
+    <mat-card-subtitle>{{ meal.strArea }}</mat-card-subtitle>
+  </mat-card-content>
+  <mat-card-actions align="end">
+    <button mat-raised-button (click)="viewDetails()">View more</button>
+  </mat-card-actions>
+</mat-card>

@@ -1,0 +1,22 @@
+.view-menu {
+  display: flex;
+  flex-direction: row;
+  justify-content: end;
+  gap: 1rem;
+  margin-bottom: 1rem;
+
+  &__button {
+    &--active {
+      background-color: #94b7db;
+    }
+  }
+}
+
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 300px));
+  gap: 2rem;
+  justify-content: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}

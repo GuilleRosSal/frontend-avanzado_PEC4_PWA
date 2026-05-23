@@ -1,0 +1,61 @@
+<div class="return-container">
+  <button
+    class="return-container__return"
+    mat-fab
+    aria-label="Return to home page"
+    (click)="returnHome()"
+  >
+    <mat-icon aria-hidden="true" fontIcon="subdirectory_arrow_left"></mat-icon>
+  </button>
+</div>
+
+@if (meal$ | async; as meal) {
+  <div class="container">
+    <h1 class="meal__title">{{ meal.strMeal }}</h1>
+    @if (!details) {
+      <button
+        class="meal__show-button"
+        mat-raised-button
+        (click)="showDetails()"
+      >
+        Show all details
+      </button>
+    } @else {
+      <button
+        class="meal__show-button"
+        mat-raised-button
+        (click)="hideDetails()"
+      >
+        Hide details
+      </button>
+
+      <mat-tab-group>
+        <mat-tab label="Image">
+          <img
+            class="meal__img"
+            [src]="meal.strMealThumb"
+            alt="Image of the meal"
+          />
+        </mat-tab>
+        <mat-tab label="Ingredients">
+          <ul class="meal__ingredients">
+            @for (ingredient of meal.ingredients; track $index) {
+              <li class="meal__ingredient">
+                {{ meal.measures[$index] || "Some" }} - {{ ingredient }}
+              </li>
+            }
+          </ul>
+        </mat-tab>
+        <mat-tab label="Instructions">
+          <ol class="meal__instructions">
+            @for (step of meal.instructions; track $index) {
+              <li class="meal__step">{{ step }}</li>
+            }
+          </ol>
+        </mat-tab>
+      </mat-tab-group>
+    }
+  </div>
+} @else {
+  <mat-spinner class="spinner"></mat-spinner>
+}

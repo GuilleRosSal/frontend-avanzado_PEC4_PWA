@@ -1,0 +1,16 @@
+.table {
+  &__row {
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background-color: #94b7db;
+    }
+  }
+
+  &__img {
+    padding-top: 0.5rem;
+    max-height: 60px;
+    width: auto;
+    border-radius: 16px;
+  }
+}

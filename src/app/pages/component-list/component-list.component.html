@@ -1,0 +1,36 @@
+@if (meals$ | async; as meals) {
+  <div class="view-menu">
+    <button
+      class="view-menu__button"
+      [class.view-menu__button--active]="cardView"
+      mat-fab
+      aria-label="Change to card view"
+      (click)="useCardView()"
+    >
+      <mat-icon aria-hidden="true" fontIcon="view_module"></mat-icon>
+    </button>
+    <button
+      class="view-menu__button"
+      [class.view-menu__button--active]="!cardView"
+      mat-fab
+      aria-label="Change to table view"
+      (click)="useTableView()"
+    >
+      <mat-icon aria-hidden="true" fontIcon="view_list"></mat-icon>
+    </button>
+  </div>
+
+  @if (cardView) {
+    <div class="card-container">
+      @for (meal of meals; track meal.idMeal) {
+        <app-card [meal]="meal"></app-card>
+      }
+    </div>
+  } @else {
+    <div class="table-container">
+      <app-grid [meals]="meals"></app-grid>
+    </div>
+  }
+} @else {
+  <mat-spinner class="spinner"></mat-spinner>
+}

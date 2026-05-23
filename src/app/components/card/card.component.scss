@@ -1,0 +1,19 @@
+:host {
+  display: flex;
+  width: 100%;
+  max-width: 300px;
+}
+
+.meal-card {
+  width: 100%;
+  max-width: 300px;
+
+  &__content {
+    margin-top: 1rem;
+    flex: 1;
+  }
+
+  &__title {
+    margin-bottom: 0.5rem;
+  }
+}

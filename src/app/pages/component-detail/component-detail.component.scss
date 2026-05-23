@@ -1,0 +1,33 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.return-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: end;
+  margin-bottom: 1rem;
+}
+
+.meal {
+  &__img {
+    justify-self: center;
+  }
+
+  &__instructions,
+  &__ingredients {
+    line-height: 1.5;
+  }
+
+  &__step,
+  &__ingredient {
+    margin-bottom: 0.5rem;
+  }
+
+  &__show-button {
+    margin-bottom: 1rem;
+  }
+}
